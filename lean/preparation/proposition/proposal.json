@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.",
+      "id": "summand",
+      "lean_fragment": "(x ^ n - 1) / (x ^ (n + 1) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $H_m=\\{(x_1,\\ldots,x_m)\\in(0,\\infty)^m : \\prod_{j=1}^m x_j=1\\}$.",
+      "id": "positive-product-one-domain",
+      "lean_fragment": "{x | (∀ j, 0 < x j) ∧ ∏ j, x j = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $m,n$, let $\\mathcal I_n^m$ be the set of tuples in $H_m$ for which\n$$\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.",
+      "id": "strict-violation-set",
+      "lean_fragment": "{x | x ∈ DamascusNestingProblem.H m ∧ 0 < ∑ j, DamascusNestingProblem.term n (x j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer dimension $m$, do the sets $\\mathcal I_n^m$ form an increasing family in the exponent $n$? Equivalently, does $\\mathcal I_n^m\\subseteq\\mathcal I_{n+1}^m$ hold for every pair of positive integers $m,n$?",
+      "id": "increasing-family-assertion",
+      "lean_fragment": "∀ m n : ℕ, 1 ≤ m → 1 ≤ n →\n    DamascusNestingProblem.I n m ⊆ DamascusNestingProblem.I (n + 1) m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7205d3659d8aba81ca6b6f898d00144cded3838f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the positive assertion as inclusion at every pair of consecutive positive exponents in each fixed positive dimension.",
+      "credit": "Chanatip Sujsuntinukul and Christophe Chesneau pose Question (iii) in Section 5 of arXiv:2601.00916v4. TrureTuring supplies the subsequent Lean disproof at dimension four and exponents eight and nine.",
+      "motivation": "Sujsuntinukul and Chesneau ask whether a tuple that violates the generalized Damascus inequality at one exponent continues to violate it as the exponent increases, in every positive dimension.",
+      "statement": "For positive integers $m,n$, let $\\mathcal I_n^m$ be the set of tuples in $H_m$ for which\n$$\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.\n$$\nFor every positive integer dimension $m$, do the sets $\\mathcal I_n^m$ form an increasing family in the exponent $n$? Equivalently, does $\\mathcal I_n^m\\subseteq\\mathcal I_{n+1}^m$ hold for every pair of positive integers $m,n$?",
+      "title": "Nesting of Damascus inequality violation sets in arbitrary dimension (Question (iii))"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题对每个正整数维数和每对相邻的正整数指数断言违例集包含关系。",
+      "credit": "Chanatip Sujsuntinukul 与 Christophe Chesneau 在 arXiv:2601.00916v4 第 5 节提出问题 (iii)。TrureTuring 后续用四维元组和指数 8、9 给出了 Lean 否证。",
+      "motivation": "作者询问在每个正整数维数中，某个指数下违反广义大马士革不等式的元组是否在更大的指数下继续违例。",
+      "statement": "对正整数 $m,n$，令 $\\mathcal I_n^m$ 为 $H_m$ 中满足下式的元组所成的集合。\n$$\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.\n$$\n对每个正整数维数 $m$，违例集 $\\mathcal I_n^m$ 是否随指数 $n$ 递增？等价地，对任意正整数 $m,n$，是否均有 $\\mathcal I_n^m\\subseteq\\mathcal I_{n+1}^m$？",
+      "title": "任意维数下大马士革不等式违例集的嵌套性（问题 (iii)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081356-9393-DamascusViolationSetNesting",
+  "review_scope": {
+    "boundary_cases": "The lower bounds exclude dimension and exponent zero. Empty violation sets satisfy inclusion as expected. Coordinates equal to one are allowed and contribute zero, and sums equal to zero do not give violation membership.",
+    "correspondence": {
+      "conclusion": "For every positive dimension and exponent, membership at n implies membership at n+1, which yields membership at all later exponents by transitivity.",
+      "correspondence": "Fin m → ℝ gives all m real coordinates, and finite sums and products range over exactly those coordinates. Set inclusion compares membership of the identical tuple at the two exponents.",
+      "definitions": "Equation (1) and the definition of H on page 2 fix the summand and the positive product-one domain. The opening display of Section 5 on page 13 defines each violation set by strict positivity of the sum.",
+      "hypotheses": "Both the dimension m and the exponent n are positive integers. Every coordinate is positive and their product is one. The same tuple is tested at both exponents.",
+      "reviewer": "site-review-dXZlmkIL0XZpwXPBQehf-fI9ObyvOPtBXtR_pTB-oLg",
+      "scope": "The target captures the positive assertion of Question (iii) for all positive dimensions. Conjecture 5.5 is the dimension-three instance. The authors ask about separation and boundedness in their adjacent Questions (i) and (ii).",
+      "source_statement": "Section 5, page 19, Question (iii) of arXiv:2601.00916v4 asks whether the violation sets form an increasing family in the exponent when the dimension is arbitrary."
+    },
+    "dependencies": "The frozen target uses Mathlib real-number, set and finite-index operations. The later disproof cites the TrureTuring result, which uses definitions with the same bodies for the summand, product-one domain and violation set.",
+    "domains": "Natural number binders with lower bounds of one encode positive m and n. Each tuple is a function from Fin m to the real numbers.",
+    "nonvacuity": "The all-ones tuple belongs to H for every positive dimension. At dimension four the product-one tuple (5/3, 5/3, 3/8, 24/25) has positive sum at exponent eight and negative sum at exponent nine.",
+    "preparer": "site-publication-7205d3659d8aba81ca6b6f898d00144cded3838f",
+    "reviewer": "site-review-dXZlmkIL0XZpwXPBQehf-fI9ObyvOPtBXtR_pTB-oLg",
+    "source_sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b",
+    "target_digest": "61998eef73e39809ab3bd9463585ba12bef6c83258f864880d7bc7fa56f29be8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chanatip Sujsuntinukul",
+      "Christophe Chesneau"
+    ],
+    "locator": "arXiv:2601.00916v4, §5, p. 19, final paragraph, Question (iii), “forms an increasing family in n?” Equation (1) and H_m are on p. 2. The definition of the violation sets is on p. 13.",
+    "path": "README.md",
+    "prior_credit": "Sujsuntinukul and Chesneau leave Question (iii) open in the cited version. TrureTuring supplies a Lean disproof using the positive product-one tuple (5/3, 5/3, 3/8, 24/25), for which the sum is positive at exponent 8 and negative at exponent 9.",
+    "revision": "7205d3659d8aba81ca6b6f898d00144cded3838f",
+    "sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b"
+  },
+  "source_digest": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b",
+  "sources": {
+    "README.md": {
+      "sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Ring.Lemmas\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- The summand of the generalized Damascus inequality. -/\nnoncomputable def DamascusNestingProblem.term (n : ℕ) (x : ℝ) : ℝ :=\n  (x ^ n - 1) / (x ^ (n + 1) + 1)\n\n/-- The positive real tuples whose coordinates multiply to one. -/\ndef DamascusNestingProblem.H (m : ℕ) : Set (Fin m → ℝ) :=\n  {x | (∀ j, 0 < x j) ∧ ∏ j, x j = 1}\n\n/-- The tuples in `H m` whose sum at exponent `n` is strictly positive. -/\ndef DamascusNestingProblem.I (n m : ℕ) : Set (Fin m → ℝ) :=\n  {x | x ∈ DamascusNestingProblem.H m ∧ 0 < ∑ j, DamascusNestingProblem.term n (x j)}\n\n/-- The violation sets are increasing in the exponent for each positive dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n →\n    DamascusNestingProblem.I n m ⊆ DamascusNestingProblem.I (n + 1) m\n",
+    "state": "preparing",
+    "target_digest": "61998eef73e39809ab3bd9463585ba12bef6c83258f864880d7bc7fa56f29be8"
+  },
+  "target_id": "proposition"
+}
