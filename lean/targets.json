@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081356-9393-DamascusViolationSetNesting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $m,n$, let $\\mathcal I_n^m$ be the set of tuples in $H_m$ for which\n$$\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.\n$$\nFor every positive integer dimension $m$, do the sets $\\mathcal I_n^m$ form an increasing family in the exponent $n$? Equivalently, does $\\mathcal I_n^m\\subseteq\\mathcal I_{n+1}^m$ hold for every pair of positive integers $m,n$?",
+          "title": "Nesting of Damascus inequality violation sets in arbitrary dimension (Question (iii))",
+          "value": "An increasing family would make every violation persist at all later exponents. This question determines whether that persistence holds across all positive dimensions."
+        },
+        "zh": {
+          "statement": "对正整数 $m,n$，令 $\\mathcal I_n^m$ 为 $H_m$ 中满足下式的元组所成的集合。\n$$\n\\sum_{j=1}^m \\frac{x_j^n-1}{x_j^{n+1}+1}>0.\n$$\n对每个正整数维数 $m$，违例集 $\\mathcal I_n^m$ 是否随指数 $n$ 递增？等价地，对任意正整数 $m,n$，是否均有 $\\mathcal I_n^m\\subseteq\\mathcal I_{n+1}^m$？",
+          "title": "任意维数下大马士革不等式违例集的嵌套性（问题 (iii)）",
+          "value": "如果违例集递增，那么在某个指数下违例的元组，在每个更大的指数下仍会违例。本题询问这一性质是否对所有正整数维数成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chanatip Sujsuntinukul",
+          "Christophe Chesneau"
+        ],
+        "locator": "arXiv:2601.00916v4, §5, p. 19, final paragraph, Question (iii), “forms an increasing family in n?” Equation (1) and H_m are on p. 2. The definition of the violation sets is on p. 13.",
+        "path": "README.md",
+        "prior_credit": "Sujsuntinukul and Chesneau leave Question (iii) open in the cited version. TrureTuring supplies a Lean disproof using the positive product-one tuple (5/3, 5/3, 3/8, 24/25), for which the sum is positive at exponent 8 and negative at exponent 9.",
+        "revision": "7205d3659d8aba81ca6b6f898d00144cded3838f",
+        "sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b"
+      },
+      "state": "preparing",
+      "target_digest": "61998eef73e39809ab3bd9463585ba12bef6c83258f864880d7bc7fa56f29be8"
+    }
+  }
 }
