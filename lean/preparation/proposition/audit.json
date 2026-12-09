@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a coordinate equal to one the numerator is zero and the denominator is two, so the term contributes zero.",
+      "clause": "summand",
+      "conclusion": "The sum defining violation membership uses this term once for each coordinate and tests the sign of their total.",
+      "definitions": "The numerator is x to the power n minus one. The denominator is x to the power n+1 plus one, exactly as in Equation (1) on page 2.",
+      "dependencies": "Mathlib supplies real subtraction, division and natural powers. Positivity of the denominator follows from the existing coordinate condition.",
+      "hypotheses": "When evaluated on H, every x is positive, so x^(n+1)+1 is strictly positive and division agrees with the real quotient in the paper.",
+      "nonvacuity": "At n=1 and x=2 the summand is 1/5. For example, H in dimension two admits x=2 together with the reciprocal coordinate 1/2.",
+      "quantifiers": "The function takes a natural exponent n and a real coordinate x. In I the same n is used for every coordinate j of the tuple.",
+      "scope_and_credit": "Equation (1) of Sujsuntinukul and Chesneau supplies the term for the generalized version of the Damascus inequality used in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indexing from zero in Fin m preserves the m positions. In dimension one the product forces the sole coordinate to equal one.",
+      "clause": "positive-product-one-domain",
+      "conclusion": "Membership in H means precisely that the tuple is admissible for the violation test at every exponent under comparison.",
+      "definitions": "H is a subset of Fin m → ℝ defined by pointwise strict positivity and product equal to one, as in the display on page 2.",
+      "dependencies": "The encoding uses the finite index type Fin m and the finite product over all its elements. H uses no result about the inequality.",
+      "hypotheses": "All coordinates are real and strictly positive and their finite product equals one. The target applies H at positive dimension.",
+      "nonvacuity": "The constant tuple with each coordinate equal to one satisfies positivity and the product constraint for every positive dimension.",
+      "quantifiers": "For any m in the target, the coordinate binder ranges over every j in Fin m, the Lean representation of the m positions of the tuple.",
+      "scope_and_credit": "Sujsuntinukul and Chesneau define H_m on page 2 independently of the exponent, and Lean uses that same domain at both exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sum of zero satisfies Equation (1) and is excluded by the strict membership test. The all-ones tuple is an example of this boundary.",
+      "clause": "strict-violation-set",
+      "conclusion": "A tuple in H is in the violation set exactly when its sum is positive, which is the negation of the paper's inequality S_n^m ≤ 0.",
+      "definitions": "The set comprehension requires membership in H and 0 strictly less than the finite sum, as in the opening display of Section 5 on page 13.",
+      "dependencies": "The finite sum ranges over all Fin m positions. Membership depends on the checked definitions of H and term and on the order of the reals.",
+      "hypotheses": "Both the product-one domain and the strict sign condition apply to the same tuple. The term denominator is positive on that domain.",
+      "nonvacuity": "Theorem 3.1 gives a product-one triple with a positive sum at n=4, so the strict test admits violations for some indices.",
+      "quantifiers": "For any fixed positive pair m,n, membership is evaluated for each tuple of m reals at the common exponent n.",
+      "scope_and_credit": "The authors' definition on page 13 applies in every dimension. Theorems 5.1 and 5.2 then examine different properties of those sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required comparison is from exponent one to two. An empty earlier set gives a valid inclusion, and equality of successive sets is allowed.",
+      "clause": "increasing-family-assertion",
+      "conclusion": "The displayed inclusion goes from I_n^m to I_(n+1)^m, thereby requiring each existing violation to persist at the next exponent.",
+      "definitions": "An increasing family means monotonicity by set inclusion. Iterating the adjacent inclusions gives I_n^m ⊆ I_k^m for every positive k≥n.",
+      "dependencies": "The target depends on I at two indices and ordinary subset inclusion. Reflexivity, transitivity and induction give the equivalence to all later comparisons.",
+      "hypotheses": "Both exponents share the same dimension and tuple. To apply the inclusion, the tuple must already be in I_n^m at a positive exponent n.",
+      "nonvacuity": "At m=4 and n=8 the pinned tuple passes the earlier membership test and fails the later test. This gives a nontrivial instance of the exact inclusion being examined.",
+      "quantifiers": "The target universally quantifies m and n with separate lower bounds of one. Set inclusion universally quantifies the tuple at those fixed indices.",
+      "scope_and_credit": "Sujsuntinukul and Chesneau pose the arbitrary-dimension question on page 19. Their page 18 conjecture fixes dimension three. TrureTuring supplies the subsequent dimension-four counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ad6e924a7f1aec45ca05e6af7520b1ec5f4e3758755e285e653a753839d6416",
+  "repository": "lean4human/L4H-20261209-081356-9393-DamascusViolationSetNesting",
+  "reviewer_operation": "site-review-dXZlmkIL0XZpwXPBQehf-fI9ObyvOPtBXtR_pTB-oLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1) and the definition of H on page 2 specify the full summand and positive product-one domain. The opening display on page 13 gives the strict condition for a violation. The final paragraph of Section 5 on page 19 asks Question (iii) over arbitrary dimension, and the explanation of Conjecture 5.5 on page 18 makes explicit that an increasing family means persistence at larger exponents. Lean retains all positive dimensions and exponents, compares the same tuple in adjacent violation sets, and uses the positive inclusion assertion. Adjacent inclusions imply all later inclusions by iteration, and all later inclusions specialize to the adjacent case. Sujsuntinukul and Chesneau leave Question (iii) open in this version. The subsequent TrureTuring disproof uses dimension four.",
+  "source_digest": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b",
+  "target_id": "proposition"
+}
