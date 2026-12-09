@@ -24,6 +24,30 @@
           "value": "如果违例集递增，那么在某个指数下违例的元组，在每个更大的指数下仍会违例。本题询问这一性质是否对所有正整数维数成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bounds exclude dimension and exponent zero. Empty violation sets satisfy inclusion as expected. Coordinates equal to one are allowed and contribute zero, and sums equal to zero do not give violation membership.",
+        "correspondence": {
+          "conclusion": "For every positive dimension and exponent, membership at n implies membership at n+1, which yields membership at all later exponents by transitivity.",
+          "correspondence": "Fin m → ℝ gives all m real coordinates, and finite sums and products range over exactly those coordinates. Set inclusion compares membership of the identical tuple at the two exponents.",
+          "definitions": "Equation (1) and the definition of H on page 2 fix the summand and the positive product-one domain. The opening display of Section 5 on page 13 defines each violation set by strict positivity of the sum.",
+          "hypotheses": "Both the dimension m and the exponent n are positive integers. Every coordinate is positive and their product is one. The same tuple is tested at both exponents.",
+          "reviewer": "site-review-dXZlmkIL0XZpwXPBQehf-fI9ObyvOPtBXtR_pTB-oLg",
+          "scope": "The target captures the positive assertion of Question (iii) for all positive dimensions. Conjecture 5.5 is the dimension-three instance. The authors ask about separation and boundedness in their adjacent Questions (i) and (ii).",
+          "source_statement": "Section 5, page 19, Question (iii) of arXiv:2601.00916v4 asks whether the violation sets form an increasing family in the exponent when the dimension is arbitrary."
+        },
+        "dependencies": "The frozen target uses Mathlib real-number, set and finite-index operations. The later disproof cites the TrureTuring result, which uses definitions with the same bodies for the summand, product-one domain and violation set.",
+        "domains": "Natural number binders with lower bounds of one encode positive m and n. Each tuple is a function from Fin m to the real numbers.",
+        "evidence": {
+          "audit_sha256": "e7fe12fe7d73cca4179d4408de712f1cf323a9f47223583a9679f09e9f076e5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ad6e924a7f1aec45ca05e6af7520b1ec5f4e3758755e285e653a753839d6416"
+        },
+        "nonvacuity": "The all-ones tuple belongs to H for every positive dimension. At dimension four the product-one tuple (5/3, 5/3, 3/8, 24/25) has positive sum at exponent eight and negative sum at exponent nine.",
+        "preparer": "site-publication-7205d3659d8aba81ca6b6f898d00144cded3838f",
+        "reviewer": "site-review-dXZlmkIL0XZpwXPBQehf-fI9ObyvOPtBXtR_pTB-oLg",
+        "source_sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b",
+        "target_digest": "61998eef73e39809ab3bd9463585ba12bef6c83258f864880d7bc7fa56f29be8"
+      },
       "source": {
         "authors": [
           "Chanatip Sujsuntinukul",
@@ -35,7 +59,7 @@
         "revision": "7205d3659d8aba81ca6b6f898d00144cded3838f",
         "sha256": "ac719acdab6508deaef8374c1737060ea68aa200a4d08be6fe38d7510490a50b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "61998eef73e39809ab3bd9463585ba12bef6c83258f864880d7bc7fa56f29be8"
     }
   }
